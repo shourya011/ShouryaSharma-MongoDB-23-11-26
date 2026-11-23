@@ -1,0 +1,362 @@
+shouryasharma@Shouryas-MacBook-Air ~ % mongosh "mongodb+srv://cluster0.1iwynf2.mongodb.net/" --apiVersion 1 --username shouryano01_db_user
+
+Enter password: ****************
+Current Mongosh Log ID:	6b03bc545b46bd10592de768
+Connecting to:		mongodb+srv://<credentials>@cluster0.1iwynf2.mongodb.net/?appName=mongosh+2.14.2
+Using MongoDB:		8.0.39 (API Version 1)
+Using Mongosh:		2.14.2
+mongosh 2.14.3 is available, run brew upgrade mongosh to update
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+use hr
+switched to db hr
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.createCollection("employees")
+{ ok: 1 }
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.insertMany([
+|     {
+|         empId: 1,
+|         name: "Anita",
+|         dept: "HR",
+|         salary: 42000,
+|         city: "Chennai"
+|     },
+|     {
+|         empId: 2,
+|         name: "Bala",
+|         dept: "IT",
+|         salary: 65000,
+|         city: "Bengaluru"
+|     },
+|     {
+|         empId: 3,
+|         name: "Charan",
+|         dept: "IT",
+|         salary: 72000,
+|         city: "Chennai"
+|     },
+|     {
+|         empId: 4,
+|         name: "Deepa",
+|         dept: "Finance",
+|         salary: 50000,
+|         city: "Mumbai"
+|     },
+|     {
+|         empId: 5,
+|         name: "Elan",
+|         dept: "IT",
+|         salary: 72000,
+|         city: "Chennai"
+|     },
+|     {
+|         empId: 6,
+|         name: "Farah",
+|         dept: "HR",
+|         salary: 45000,
+|         city: "Delhi"
+|     },
+|     {
+|         empId: 7,
+|         name: "Gopal",
+|         dept: "Finance",
+|         salary: 61000,
+|         city: "Chennai"
+|     },
+|     {
+|         empId: 8,
+|         name: "Hema",
+|         dept: "HR",
+|         salary: 38000,
+|         city: "Hyderabad"
+|     }
+| ])
+|
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b03b6d4206a9f590ad9a5b2'),
+    '1': ObjectId('6b03b6d4206a9f590ad9a5b3'),
+    '2': ObjectId('6b03b6d4206a9f590ad9a5b4'),
+    '3': ObjectId('6b03b6d4206a9f590ad9a5b5'),
+    '4': ObjectId('6b03b6d4206a9f590ad9a5b6'),
+    '5': ObjectId('6b03b6d4206a9f590ad9a5b7'),
+    '6': ObjectId('6b03b6d4206a9f590ad9a5b8'),
+    '7': ObjectId('6b03b6d4206a9f590ad9a5b9')
+  }
+}
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find({
+|     salary: { $gt: 60000 }
+| })
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b3'),
+    empId: 2,
+    name: 'Bala',
+    dept: 'IT',
+    salary: 65000,
+    city: 'Bengaluru'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b4'),
+    empId: 3,
+    name: 'Charan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b6'),
+    empId: 5,
+    name: 'Elan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b8'),
+    empId: 7,
+    name: 'Gopal',
+    dept: 'Finance',
+    salary: 61000,
+    city: 'Chennai'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find({
+|     salary: {
+|         $gte: 45000,
+|         $lte: 60000
+|     }
+| })
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b5'),
+    empId: 4,
+    name: 'Deepa',
+    dept: 'Finance',
+    salary: 50000,
+    city: 'Mumbai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b7'),
+    empId: 6,
+    name: 'Farah',
+    dept: 'HR',
+    salary: 45000,
+    city: 'Delhi'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find({
+|     dept: { $in: ["IT", "Finance"] }
+| })
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b3'),
+    empId: 2,
+    name: 'Bala',
+    dept: 'IT',
+    salary: 65000,
+    city: 'Bengaluru'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b4'),
+    empId: 3,
+    name: 'Charan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b5'),
+    empId: 4,
+    name: 'Deepa',
+    dept: 'Finance',
+    salary: 50000,
+    city: 'Mumbai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b6'),
+    empId: 5,
+    name: 'Elan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b8'),
+    empId: 7,
+    name: 'Gopal',
+    dept: 'Finance',
+    salary: 61000,
+    city: 'Chennai'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find({
+|     $and: [
+|         { city: "Chennai" },
+|         { salary: { $gt: 50000 } }
+|     ]
+| })
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b4'),
+    empId: 3,
+    name: 'Charan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b6'),
+    empId: 5,
+    name: 'Elan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b8'),
+    empId: 7,
+    name: 'Gopal',
+    dept: 'Finance',
+    salary: 61000,
+    city: 'Chennai'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find({
+|     $or: [
+|         { dept: "HR" },
+|         { salary: { $gt: 70000 } }
+|     ]
+| })
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b2'),
+    empId: 1,
+    name: 'Anita',
+    dept: 'HR',
+    salary: 42000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b4'),
+    empId: 3,
+    name: 'Charan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b6'),
+    empId: 5,
+    name: 'Elan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b7'),
+    empId: 6,
+    name: 'Farah',
+    dept: 'HR',
+    salary: 45000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b9'),
+    empId: 8,
+    name: 'Hema',
+    dept: 'HR',
+    salary: 38000,
+    city: 'Hyderabad'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find({
+|     city: { $nin: ["Chennai", "Bengaluru"] }
+| })
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b5'),
+    empId: 4,
+    name: 'Deepa',
+    dept: 'Finance',
+    salary: 50000,
+    city: 'Mumbai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b7'),
+    empId: 6,
+    name: 'Farah',
+    dept: 'HR',
+    salary: 45000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b9'),
+    empId: 8,
+    name: 'Hema',
+    dept: 'HR',
+    salary: 38000,
+    city: 'Hyderabad'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find({
+|     name: { $regex: "^[ABC]", $options: "i" }
+| })
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b2'),
+    empId: 1,
+    name: 'Anita',
+    dept: 'HR',
+    salary: 42000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b3'),
+    empId: 2,
+    name: 'Bala',
+    dept: 'IT',
+    salary: 65000,
+    city: 'Bengaluru'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b4'),
+    empId: 3,
+    name: 'Charan',
+    dept: 'IT',
+    salary: 72000,
+    city: 'Chennai'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr> db.employees.find()
+|     .sort({ salary: -1 })
+|     .skip(2)
+|     .limit(3)
+[
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b3'),
+    empId: 2,
+    name: 'Bala',
+    dept: 'IT',
+    salary: 65000,
+    city: 'Bengaluru'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b8'),
+    empId: 7,
+    name: 'Gopal',
+    dept: 'Finance',
+    salary: 61000,
+    city: 'Chennai'
+  },
+  {
+    _id: ObjectId('6b03b6d4206a9f590ad9a5b5'),
+    empId: 4,
+    name: 'Deepa',
+    dept: 'Finance',
+    salary: 50000,
+    city: 'Mumbai'
+  }
+]
+Atlas atlas-b8uoln-shard-0 [primary] hr>
